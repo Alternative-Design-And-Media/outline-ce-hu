@@ -1,0 +1,12 @@
+# Régi Odoo-honlap címei (www.outline-ce.hu, 2026-12-ig az Odoo szolgálta ki)
+/cookie-policy /adatkezeles 301
+/contactus /#kapcsolat 301
+# Odoo ügyfélportál és rendszerútvonalak: a régi linkek az Odoo-hoz mennek tovább
+/my https://adamgroup.odoo.com/my 302
+/my/* https://adamgroup.odoo.com/my/:splat 302
+/web/* https://adamgroup.odoo.com/web/:splat 302
+/odoo/* https://adamgroup.odoo.com/odoo/:splat 302
+/report/* https://adamgroup.odoo.com/report/:splat 302
+/mail/* https://adamgroup.odoo.com/mail/:splat 302
+/helpdesk/* https://adamgroup.odoo.com/helpdesk/:splat 302
+/your-ticket-has-been-submitted https://adamgroup.odoo.com/your-ticket-has-been-submitted 302

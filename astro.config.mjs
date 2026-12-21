@@ -1,17 +1,11 @@
 // @ts-check
 import { defineConfig } from "astro/config";
-import mdx from "@astrojs/mdx";
 import sitemap from "@astrojs/sitemap";
 
-import cloudflare from "@astrojs/cloudflare";
-
-// https://astro.build/config
+// Tisztán statikus oldal: a Cloudflare Worker csak a ./dist fájljait szolgálja ki,
+// szerveroldali kód nem fut (kisebb támadási felület, nincs mit feltörni).
 export default defineConfig({
 	site: "https://www.outline-ce.hu",
-	integrations: [mdx(), sitemap()],
-	adapter: cloudflare({
-		platformProxy: {
-			enabled: true,
-		},
-	}),
+	output: "static",
+	integrations: [sitemap()],
 });

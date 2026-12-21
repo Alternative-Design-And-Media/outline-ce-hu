@@ -1,0 +1,36 @@
+---
+import Page from '../layouts/Page.astro';
+import { COMPANY_NAME, COMPANY_ADDRESS, COMPANY_EMAIL } from '../consts';
+---
+
+<Page title={`Adatkezelés és sütik – ${COMPANY_NAME}`} description="Tájékoztató az outline-ce.hu honlap adatkezeléséről és sütihasználatáról.">
+	<section class="text">
+		<div class="container">
+			<h1>Adatkezelés és sütik</h1>
+			<p>
+				Ez a honlap egy tájékoztató oldal. Nem használ sütiket, nem futtat látogatottságmérő vagy
+				hirdetési kódot, és nem gyűjt személyes adatot: nincs rajta űrlap, regisztráció vagy bejelentkezés.
+			</p>
+			<p>
+				A honlapot a Cloudflare tárhelyszolgáltatás szolgálja ki. A kiszolgáló a biztonságos működéshez
+				technikai naplót vezethet (például IP-cím, időpont, kért oldal), ezt mi marketingcélra nem használjuk.
+			</p>
+			<p>
+				Ha e-mailben keres minket, a levelét és az abban megadott adatait kizárólag a megkeresése
+				megválaszolásához használjuk.
+			</p>
+			<h2>Az adatkezelő</h2>
+			<p>
+				{COMPANY_NAME}<br />
+				{COMPANY_ADDRESS}<br />
+				<a href={`mailto:${COMPANY_EMAIL}`}>{COMPANY_EMAIL}</a>
+			</p>
+		</div>
+	</section>
+</Page>
+
+<style>
+	.text { padding: 4rem 0 0; }
+	.text p { color: var(--text-secondary); max-width: 760px; }
+	.text h2 { font-size: 1.5rem; margin-top: 2.5rem; }
+</style>

@@ -1,0 +1,92 @@
+---
+import BaseHead from '../components/BaseHead.astro';
+import { COMPANY_NAME, COMPANY_ADDRESS, COMPANY_VAT, COMPANY_EMAIL, SITE_DESCRIPTION } from '../consts';
+
+interface Props {
+	title: string;
+	description?: string;
+}
+const { title, description = SITE_DESCRIPTION } = Astro.props;
+const year = new Date().getFullYear();
+---
+
+<!doctype html>
+<html lang="hu">
+	<head>
+		<BaseHead title={title} description={description} />
+	</head>
+	<body>
+		<header class="site-header">
+			<div class="container bar">
+				<a href="/" class="logo">Outline <span>Central Europe</span></a>
+				<nav aria-label="Fő navigáció">
+					<a href="/#cegcsoport">Cégcsoport</a>
+					<a href="/#kapcsolat">Kapcsolat</a>
+				</nav>
+			</div>
+		</header>
+		<main>
+			<slot />
+		</main>
+		<footer class="site-footer">
+			<div class="container foot">
+				<div>
+					<strong>{COMPANY_NAME}</strong><br />
+					{COMPANY_ADDRESS}<br />
+					Adószám: {COMPANY_VAT}<br />
+					<a href={`mailto:${COMPANY_EMAIL}`}>{COMPANY_EMAIL}</a>
+				</div>
+				<div class="foot-links">
+					<a href="/adatkezeles">Adatkezelés és sütik</a>
+					<span>© {year} {COMPANY_NAME}</span>
+				</div>
+			</div>
+		</footer>
+	</body>
+</html>
+
+<style>
+	.site-header {
+		border-bottom: 1px solid var(--border);
+		background: rgba(10, 10, 10, 0.92);
+		position: sticky;
+		top: 0;
+		z-index: 10;
+	}
+	.bar {
+		display: flex;
+		align-items: center;
+		justify-content: space-between;
+		height: var(--nav-height);
+	}
+	.logo {
+		color: var(--white);
+		font-weight: 800;
+		text-transform: uppercase;
+		letter-spacing: 0.02em;
+	}
+	.logo span { color: var(--accent); }
+	nav { display: flex; gap: 1.5rem; }
+	nav a { color: var(--text-secondary); font-size: 0.95rem; }
+	nav a:hover { color: var(--white); }
+	.site-footer {
+		border-top: 1px solid var(--border);
+		background: #080808;
+		color: var(--text-secondary);
+		font-size: 0.9rem;
+		padding: 2.5rem 0;
+		margin-top: 4rem;
+	}
+	.foot {
+		display: flex;
+		flex-wrap: wrap;
+		gap: 2rem;
+		justify-content: space-between;
+	}
+	.foot strong { color: var(--white); }
+	.foot-links { display: flex; flex-direction: column; gap: 0.5rem; text-align: right; }
+	@media (max-width: 640px) {
+		.foot-links { text-align: left; }
+		nav { gap: 1rem; }
+	}
+</style>
