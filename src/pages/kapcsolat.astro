@@ -255,6 +255,11 @@ import { SITE_TITLE, COMPANY_NAME, COMPANY_EMAIL, COMPANY_PHONE, COMPANY_ADDRESS
 		font-size: 0.9rem;
 		transition: border-color 0.2s, box-shadow 0.2s;
 	}
+	/* 16px alatt az iPhone a mezőre koppintva ránagyít az oldalra. */
+	@media (max-width: 768px) {
+		.form-group input,
+		.form-group textarea { font-size: 16px; min-width: 0; }
+	}
 	.form-group input::placeholder,
 	.form-group textarea::placeholder {
 		color: var(--text-muted);
@@ -276,7 +281,8 @@ import { SITE_TITLE, COMPANY_NAME, COMPANY_EMAIL, COMPANY_PHONE, COMPANY_ADDRESS
 	}
 
 	@media (max-width: 768px) {
-		.contact-grid { grid-template-columns: 1fr; gap: 3rem; }
+		.contact-grid { grid-template-columns: minmax(0, 1fr); gap: 3rem; }
+		.contact-detail-value { overflow-wrap: anywhere; }
 		.form-row { grid-template-columns: 1fr; }
 		.contact-form-wrap { padding: 1.5rem; }
 	}
